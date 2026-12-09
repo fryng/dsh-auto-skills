@@ -1,0 +1,40 @@
+# Plugin-owned default layer for dsh-auto-skills.
+#
+# Mounted by adding the package name to the profile's `dsh.profile.bundles`
+# (see `node scripts/mount.mjs`). Runtime overrides saved from the Settings UI
+# are stored in `<DSH_HOME>/auto-skills/config.json` and layered on top of
+# these defaults.
+- insert:
+    - id: dsh-auto-skills
+      name: 'dsh-auto-skills'
+      config:
+        enabled: true
+        # self_driven | legacy_background | off
+        mode: 'self_driven'
+        # Workspace-relative directory reserved exclusively for AI-synthesized skills.
+        # Kept physically separate from `.dsh/skills` so manual skills stay read-only
+        # and auto-skill writes never invalidate the static system prompt KV cache.
+        dataDir: '.dsh/auto-skills'
+        # Cumulative non-meta tool calls before scheduling a post-turn async review.
+        # Default 20 (matching PowerAgent). 0 disables periodic review while keeping
+        # the self-driven tools active.
+        minToolCalls: 20
+        # Max auto-skills prefetched per turn into the message context. Default 3; 0 disables.
+        prefetchLimit: 3
+        # Minimum lexical relevance score for automatic prefetching. Default 3.2.
+        prefetchMinScore: 3.2
+        # Similarity guard [0.5, 0.95] on auto_skill_manage(action="create"). Default 0.72.
+        dedupeThreshold: 0.72
+        # Empty = inherit conversation model (preserving provider KV prefix cache).
+        # Or set 'provider/model' to route reviews to a dedicated model.
+        model: ''
+        # Optional reasoning effort override: '' | 'low' | 'medium' | 'high'
+        reasoningEffort: ''
+        # Guide & review language: 'zh' | 'en'
+        promptLang: 'zh'
+        # Optional namespace prefix for tools/commands (e.g. 'as_') if another plugin collides.
+        toolPrefix: ''
+        # Mount the settings panel HTTP API.
+        manageUI: true
+        # Max review records retained per workspace.
+        keepRuns: 100

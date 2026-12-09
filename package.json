@@ -1,0 +1,41 @@
+{
+  "name": "dsh-auto-skills",
+  "version": "0.1.0",
+  "description": "PowerAgent-faithful self-driven auto-skill distillation for DeepSeek Harness — per-workspace isolated auto-skills, on-demand lexical prefetch, 2-way dedupe, cache-safe post-turn async review, and a settings UI with multi-select archive/delete.",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib/index.js",
+    "lib/client.js",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web"
+    }
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test test/*.test.mjs",
+    "mount": "node scripts/mount.mjs",
+    "verify": "node scripts/verify-web-profile.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  },
+  "license": "MIT"
+}

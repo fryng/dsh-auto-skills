@@ -6,7 +6,7 @@ export const NS = 'dsh-auto-skills';
 const ZH = {
   nav: '自动技能',
   title: '自动总结 Skills',
-  intro: '复刻 PowerAgent 自动技能总结机制：按工作区独立沉淀在 .dsh/auto-skills/，不修改手动技能，不破坏静态提示词 KV 缓存。',
+  intro: '按工作区独立沉淀在 .dsh/auto-skills/，不修改手动技能，不破坏静态提示词 KV 缓存。',
   tabManage: '技能管理',
   tabSettings: '总结配置',
   statusOn: '已启用',
@@ -138,7 +138,7 @@ const ZH = {
 const EN = {
   nav: 'Auto Skills',
   title: 'Auto-Synthesized Skills',
-  intro: 'PowerAgent-style self-driven skill distillation stored per workspace in .dsh/auto-skills/ — read-only toward manual skills and 100% KV-cache safe.',
+  intro: 'Self-driven auto-skill distillation stored per workspace in .dsh/auto-skills/ — read-only toward manual skills and 100% KV-cache safe.',
   tabManage: 'Skills',
   tabSettings: 'Configuration',
   statusOn: 'Enabled',

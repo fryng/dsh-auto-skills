@@ -81,16 +81,18 @@ if (dryRun) {
   process.exit(0);
 }
 
+const repoDesc = 'Self-driven auto-skill synthesis & per-workspace management plugin for DeepSeek Harness (DSH)';
 if (createRepo) {
   try {
     await call('GET', `/repos/${slug}`);
-    console.log('repo exists: skipping creation');
+    console.log('repo exists: updating description');
+    await call('PATCH', `/repos/${slug}`, { description: repoDesc });
   } catch (err) {
     if (!String(err.message).includes('-> 404')) throw err;
     console.log(`creating repository ${slug}…`);
     await call('POST', '/user/repos', {
       name: repo,
-      description: 'PowerAgent-faithful auto-skill synthesis & per-workspace management plugin for DeepSeek Harness (DSH)',
+      description: repoDesc,
       private: false,
       auto_init: false,
     });

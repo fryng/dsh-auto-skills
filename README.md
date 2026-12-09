@@ -1,6 +1,6 @@
 # dsh-auto-skills
 
-为 **DeepSeek Harness (DSH >= 0.2.2)** 打造的自动技能总结与管理插件，完整复刻 PowerAgent 的自主驱动自动技能总结（`AutoSkillSummary` + `AutoSkillStore` + `LexicalAutoSkillRetriever`）架构，并提供原生风格的 DSH 设置界面。
+为 **DeepSeek Harness (DSH >= 0.2.2)** 打造的自动技能总结与管理插件，采用自主驱动自动技能总结与按需加载架构，并提供原生风格的 DSH 设置界面。
 
 ## 核心特性
 
@@ -11,7 +11,7 @@
    - System prompt 仅注册一段字节恒定的 L0 指南（`dsh-auto-skills-guide`），不含动态技能清单。
    - 每轮通过 `agent/pre-step` 本地词法预取高置信候选技能，以 `## Suggested Auto-Skills` 消息块按需注入到用户消息前。
    - 默认继承对话主模型执行答复后异步复盘时，复用 `session.deriveMessages()` 与主循环工具定义以保活 Provider KV 前缀缓存。
-3. **完整复刻 PowerAgent 三大工具 + 双向查重 + 词法检索引擎**
+3. **三大工具 + 双向查重 + 词法检索引擎**
    - `auto_skill_search`：CJK bigram + ASCII 词分词、语料平滑 IDF、5 级字段权重（精确 trigger 4.5 / trigger 词 3.5 / 名称与标签 2.5 / 描述 1.8 / 标题 1.0）、覆盖率调节与使用强化。
    - `auto_skill_load`：按需加载 `SKILL.md` 或同目录辅助文件，使用统计写入 `.stats.json` 不污染 `SKILL.md` 的 mtime。
    - `auto_skill_manage`：支持 `create` / `patch` / `update` / `deprecate` / `status`；写前同时与手动技能和已有自动技能做相似度查重（默认阈值 `0.72`），修改前自动备份最近 5 个历史版本到 `.history/<name>/`。

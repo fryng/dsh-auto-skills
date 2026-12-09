@@ -1,7 +1,7 @@
 {
   "name": "dsh-auto-skills",
   "version": "0.1.0",
-  "description": "PowerAgent-faithful self-driven auto-skill distillation for DeepSeek Harness — per-workspace isolated auto-skills, on-demand lexical prefetch, 2-way dedupe, cache-safe post-turn async review, and a settings UI with multi-select archive/delete.",
+  "description": "Self-driven auto-skill distillation for DeepSeek Harness — per-workspace isolated auto-skills, on-demand lexical prefetch, 2-way dedupe, cache-safe post-turn async review, and a settings UI with multi-select archive/delete.",
   "type": "module",
   "main": "lib/index.js",
   "exports": {
